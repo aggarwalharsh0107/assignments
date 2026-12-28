@@ -1,6 +1,6 @@
 # Backend & Full-Stack Assignments
 
-This repository contains four Node.js assignments covering REST APIs, full-stack CRUD integration, native HTTP servers with custom headers, and a multi-relational GraphQL API.
+This repository contains five Node.js assignments covering REST APIs, full-stack CRUD integration, native HTTP servers with custom headers, a multi-relational GraphQL API, and a persistent MongoDB/Mongoose REST API.
 
 ## Assignments Overview
 
@@ -10,6 +10,7 @@ This repository contains four Node.js assignments covering REST APIs, full-stack
 | 2 | [Library Management System](./assignment-2-library-management-system) | HTML, CSS, JavaScript, Node.js, Express.js | `server.js` |
 | 3 | [Static File & Custom Header Server](./assignment-3-static-header-server) | Node.js built-in `http` module | `server.js` |
 | 4 | [Railway Ticket Booking GraphQL API](./assignment-4-railway-booking-graphql) | Node.js, Express.js, `express-graphql`, `graphql` | `server.js` |
+| 5 | [Student Records REST API with MongoDB](./assignment-5-student-records-api) | Node.js, Express.js, MongoDB (Mongoose) | `server.js` |
 
 ## Prerequisites
 
