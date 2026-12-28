@@ -1,0 +1,52 @@
+### Assignment 1: Product Management REST API
+GET http://localhost:3000/products
+
+###
+GET http://localhost:3000/products/category/Electronics
+
+###
+POST http://localhost:3000/products
+Content-Type: application/json
+
+{
+  "name": "Wireless Headphones",
+  "category": "Electronics",
+  "price": 2499,
+  "quantity": 15
+}
+
+### Assignment 2: Library Management System
+GET http://localhost:3000/api/books
+
+### Assignment 3: Static File & Custom Header Server
+GET http://localhost:3000/info
+
+###
+POST http://localhost:3000/message
+Content-Type: application/json
+
+{
+  "text": "Testing 201 Created response"
+}
+
+### Assignment 4: Railway Ticket Booking GraphQL API
+POST http://localhost:3000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ searchTrains(source: \"Delhi\", destination: \"Mumbai\") { id trainNumber name availableSeats } }"
+}
+
+### Assignment 5: Student Records REST API (MongoDB)
+POST http://localhost:3000/students
+Content-Type: application/json
+
+{
+  "name": "Harsh Aggarwal",
+  "email": "harsh@example.com",
+  "age": 21,
+  "course": "B.Tech CSE"
+}
+
+###
+GET http://localhost:3000/students?minAge=20
