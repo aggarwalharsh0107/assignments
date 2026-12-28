@@ -1,0 +1,31 @@
+# Backend & Full-Stack Assignments
+
+This repository contains four Node.js assignments covering REST APIs, full-stack CRUD integration, native HTTP servers with custom headers, and a multi-relational GraphQL API.
+
+## Assignments Overview
+
+| # | Assignment | Tech Stack | Entry Point |
+|---|------------|------------|-------------|
+| 1 | [Product Management REST API](./assignment-1-product-management-api) | Node.js, Express.js | `server.js` |
+| 2 | [Library Management System](./assignment-2-library-management-system) | HTML, CSS, JavaScript, Node.js, Express.js | `server.js` |
+| 3 | [Static File & Custom Header Server](./assignment-3-static-header-server) | Node.js built-in `http` module | `server.js` |
+| 4 | [Railway Ticket Booking GraphQL API](./assignment-4-railway-booking-graphql) | Node.js, Express.js, `express-graphql`, `graphql` | `server.js` |
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or later recommended)
+- `npm` (included with Node.js)
+
+## Quick Start
+
+Navigate into any assignment folder, install dependencies (if any), and start the server:
+
+```bash
+cd assignment-1-product-management-api
+npm install
+npm start
+```
+
+> **Note:** Assignment 3 uses only Node.js's built-in `http` module, so it requires no `npm install`.
+
+Each assignment runs on `http://localhost:3000` by default (customizable via the `PORT` environment variable) and includes its own `README.md` with API documentation and sample requests.

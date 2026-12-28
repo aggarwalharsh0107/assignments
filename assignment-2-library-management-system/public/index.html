@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Athenaeum — Library Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div>
+            <h1>Athenaeum</h1>
+            <p class="subtitle">Library Management System</p>
+          </div>
+        </div>
+        <button id="openAddBtn" class="btn btn-primary" type="button">
+          <span aria-hidden="true">+</span> Add New Book
+        </button>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- Live Catalog Metrics -->
+      <section class="stats-grid" aria-label="Library Summary">
+        <article class="stat-card">
+          <span class="stat-label">Total Books</span>
+          <strong class="stat-value" id="statTotal">0</strong>
+        </article>
+        <article class="stat-card stat-available">
+          <span class="stat-label">Available</span>
+          <strong class="stat-value" id="statAvailable">0</strong>
+        </article>
+        <article class="stat-card stat-borrowed">
+          <span class="stat-label">Borrowed</span>
+          <strong class="stat-value" id="statBorrowed">0</strong>
+        </article>
+      </section>
+
+      <!-- Search & Filter Toolbar -->
+      <section class="toolbar" aria-label="Catalog Controls">
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search by title, author, genre, or ISBN..."
+            aria-label="Search books"
+          />
+        </div>
+        <div class="filter-group">
+          <label for="statusFilter" class="sr-only">Filter by status</label>
+          <select id="statusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Available">Available</option>
+            <option value="Borrowed">Borrowed</option>
+          </select>
+          <button id="refreshBtn" class="btn btn-secondary" type="button" title="Reload from server">
+            Refresh
+          </button>
+        </div>
+      </section>
+
+      <!-- Book Catalog Table -->
+      <section class="catalog-card" aria-label="Book Records">
+        <div class="table-wrap">
+          <table class="book-table">
+            <thead>
+              <tr>
+                <th>Title &amp; Author</th>
+                <th>ISBN</th>
+                <th>Genre</th>
+                <th>Year</th>
+                <th>Status</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookTableBody">
+              <tr>
+                <td colspan="6" class="empty-cell">Loading books...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- HTTP Request Log Strip -->
+      <section class="activity-strip" aria-label="Last API Operation">
+        <span class="activity-label">Last HTTP Request:</span>
+        <code id="lastRequestLog">GET /api/books — Waiting...</code>
+      </section>
+    </main>
+
+    <!-- Add / Edit Book Modal -->
+    <div id="bookModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modalTitle">Add New Book</h2>
+          <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+        </div>
+
+        <form id="bookForm" novalidate>
+          <input type="hidden" id="bookId" />
+
+          <div class="form-grid">
+            <div class="form-field full-width">
+              <label for="titleInput">Book Title</label>
+              <input id="titleInput" type="text" placeholder="e.g. Clean Architecture" required />
+            </div>
+
+            <div class="form-field full-width">
+              <label for="authorInput">Author</label>
+              <input id="authorInput" type="text" placeholder="e.g. Robert C. Martin" required />
+            </div>
+
+            <div class="form-field">
+              <label for="isbnInput">ISBN</label>
+              <input id="isbnInput" type="text" placeholder="978-0134494166" required />
+            </div>
+
+            <div class="form-field">
+              <label for="genreInput">Genre</label>
+              <input id="genreInput" type="text" placeholder="e.g. Software Engineering" required />
+            </div>
+
+            <div class="form-field">
+              <label for="yearInput">Publication Year</label>
+              <input id="yearInput" type="number" min="1000" max="2030" placeholder="2017" required />
+            </div>
+
+            <div class="form-field">
+              <label for="statusInput">Status</label>
+              <select id="statusInput">
+                <option value="Available">Available</option>
+                <option value="Borrowed">Borrowed</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="formError" class="form-error hidden" role="alert"></p>
+
+          <div class="modal-actions">
+            <button id="cancelModalBtn" class="btn btn-secondary" type="button">Cancel</button>
+            <button id="saveBookBtn" class="btn btn-primary" type="submit">Save Book</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteTitle">
+      <div class="modal-card modal-small">
+        <div class="modal-header">
+          <h2 id="deleteTitle">Delete Book</h2>
+          <button id="closeDeleteBtn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+        </div>
+        <p class="delete-copy">
+          Are you sure you want to remove <strong id="deleteBookTitle">this book</strong> from the catalog?
+        </p>
+        <div class="modal-actions">
+          <button id="cancelDeleteBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button id="confirmDeleteBtn" class="btn btn-danger" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
