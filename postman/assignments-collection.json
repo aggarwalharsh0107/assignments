@@ -1,0 +1,131 @@
+{
+  "info": {
+    "name": "Assignments 1-5 API Collection",
+    "description": "Ready-to-import Postman collection for Product Management API, Library Management System, Static Header Server, Railway GraphQL API, and Student Records MongoDB API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Assignment 1 - Product Management REST API",
+      "item": [
+        { "name": "Get All Products", "request": { "method": "GET", "url": "{{baseUrl}}/products" } },
+        { "name": "Get Product By ID", "request": { "method": "GET", "url": "{{baseUrl}}/products/1" } },
+        { "name": "Filter By Category", "request": { "method": "GET", "url": "{{baseUrl}}/products/category/Electronics" } },
+        {
+          "name": "Add Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Laptop Stand\",\n  \"category\": \"Electronics\",\n  \"price\": 1299,\n  \"quantity\": 25\n}" },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 749,\n  \"quantity\": 40\n}" },
+            "url": "{{baseUrl}}/products/1"
+          }
+        },
+        { "name": "Delete Product", "request": { "method": "DELETE", "url": "{{baseUrl}}/products/1" } }
+      ]
+    },
+    {
+      "name": "Assignment 2 - Library Management System",
+      "item": [
+        { "name": "Get All Books", "request": { "method": "GET", "url": "{{baseUrl}}/api/books" } },
+        {
+          "name": "Add Book",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Clean Architecture\",\n  \"author\": \"Robert C. Martin\",\n  \"isbn\": \"978-0134494166\",\n  \"genre\": \"Software Engineering\",\n  \"year\": 2017,\n  \"status\": \"Available\"\n}" },
+            "url": "{{baseUrl}}/api/books"
+          }
+        },
+        {
+          "name": "Update Book",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"Borrowed\"\n}" },
+            "url": "{{baseUrl}}/api/books/1"
+          }
+        },
+        { "name": "Delete Book", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/books/1" } }
+      ]
+    },
+    {
+      "name": "Assignment 3 - Static & Custom Header Server",
+      "item": [
+        { "name": "Plain Text Greeting", "request": { "method": "GET", "url": "{{baseUrl}}/" } },
+        { "name": "HTML About Page", "request": { "method": "GET", "url": "{{baseUrl}}/about" } },
+        { "name": "JSON Server Info", "request": { "method": "GET", "url": "{{baseUrl}}/info" } },
+        {
+          "name": "POST Message (201 Created)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"text\": \"Hello from Postman\"\n}" },
+            "url": "{{baseUrl}}/message"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assignment 4 - Railway Booking GraphQL API",
+      "item": [
+        {
+          "name": "Search Trains",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"query\": \"{ searchTrains(source: \\\"Delhi\\\", destination: \\\"Mumbai\\\") { id trainNumber name availableSeats } }\"}" },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Booking By PNR",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"query\": \"{ bookingByPNR(pnr: \\\"PNR100001\\\") { pnr status seatClass train { name } passenger { name } } }\"}" },
+            "url": "{{baseUrl}}/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assignment 5 - Student Records MongoDB API",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Harsh Aggarwal\",\n  \"email\": \"harsh@example.com\",\n  \"age\": 21,\n  \"course\": \"B.Tech CSE\"\n}" },
+            "url": "{{baseUrl}}/students"
+          }
+        },
+        { "name": "Get All Students", "request": { "method": "GET", "url": "{{baseUrl}}/students" } },
+        { "name": "Get Students (minAge=20)", "request": { "method": "GET", "url": "{{baseUrl}}/students?minAge=20" } },
+        { "name": "Get Student By ID", "request": { "method": "GET", "url": "{{baseUrl}}/students/<OBJECT_ID>" } },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"age\": 22\n}" },
+            "url": "{{baseUrl}}/students/<OBJECT_ID>"
+          }
+        },
+        { "name": "Delete Student", "request": { "method": "DELETE", "url": "{{baseUrl}}/students/<OBJECT_ID>" } }
+      ]
+    }
+  ]
+}
