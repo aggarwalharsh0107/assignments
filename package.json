@@ -1,0 +1,9 @@
+{
+  "name": "assignments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js, Express, Full-Stack, GraphQL, and MongoDB assignments",
+  "scripts": {
+    "test": "node tests/run-tests.js"
+  }
+}
