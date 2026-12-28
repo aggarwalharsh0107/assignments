@@ -30,3 +30,11 @@ npm start
 > **Note:** Assignment 3 uses only Node.js's built-in `http` module, so it requires no `npm install`.
 
 Each assignment runs on `http://localhost:3000` by default (customizable via the `PORT` environment variable) and includes its own `README.md` with API documentation and sample requests.
+
+## Testing & Developer Tooling
+
+- **Automated tests**: Run `npm test` from the repository root to execute integration tests for Assignments 1–4 and schema/controller validation checks for Assignment 5.
+- **Postman collection**: Import [postman/assignments-collection.json](./postman/assignments-collection.json) into Postman.
+- **REST Client requests**: Open [requests.http](./requests.http) with the VS Code REST Client extension.
+- **CI**: [GitHub Actions workflow](./.github/workflows/ci.yml) installs dependencies and runs `npm test` on every push and pull request.
+
